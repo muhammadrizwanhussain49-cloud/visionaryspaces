@@ -82,7 +82,7 @@ const Services = () => {
 
   return (
     <section id="services" className="py-20">
-      <div className="container mx-auto max-w-7xl">
+      <div className="container mx-auto max-w-6xl">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
             My <span className="text-neon-primary">Services</span>

@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ArrowDown, Download, Mail } from "lucide-react";
 import heroBackground from "@/assets/hero-bg.jpg";
+import Particles from "@/lib/Particles";
 const profilePic = "/lovable-uploads/c9e25fed-2a84-4bf3-bfe4-94c9bd4dd375.png";
 
 const Hero = () => {
@@ -13,30 +14,39 @@ const Hero = () => {
   };
 
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen flex items-start justify-center overflow-hidden pt-24 sm:pt-28 md:pt-16"
-      style={{
-        backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), url(${heroBackground})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundAttachment: "scroll",
-      }}
-    >
-      <div className="container mx-auto px-4 sm:px-6 text-center z-10">
-        <div className="max-w-4xl mx-auto">
-          {/* Profile Image */}
-          <div className="mb-8 relative inline-block mt-6 sm:mt-8 md:mt-12">
-            <div className="w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 rounded-full overflow-hidden border-4 border-primary shadow-glow-cyan mx-auto animate-float">
-              <img
-                src={profilePic}
-                alt="Muhammad Rizwan - Architect & Designer"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-2 -right-2 w-10 h-10 sm:w-12 sm:h-12 bg-gradient-neon-primary rounded-full flex items-center justify-center animate-pulse-glow">
+<section
+  id="hero"
+  className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 sm:pt-28 md:pt-16"
+  style={{
+    backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), url(${heroBackground})`,
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    backgroundAttachment: "scroll",
+  }}
+>
+      <Particles
+        quantity={1000}
+        ease={80}
+        vx={.1}
+        vy={.1}
+        color="#64FFDA"
+        refresh
+        className="absolute inset-0 rounded-full"
+      />
+  <div className="container mx-auto px-4 sm:px-6 text-center z-10">
+    <div className="max-w-4xl mx-auto">
+      {/* Profile Image */}
+      <div className="mb-8 relative inline-block mt-6 sm:mt-8 md:mt-12">
+        <div className="w-36 h-36 sm:w-44 sm:h-44 md:w-56 md:h-56 lg:w-64 lg:h-64 rounded-full overflow-hidden border-4 border-primary shadow-glow-cyan mx-auto animate-float">
+          <img
+            src={profilePic}
+            alt="Muhammad Rizwan - Architect & Designer"
+            className="w-full h-full object-cover"
+          />
+        </div>
+            {/* <div className="absolute -bottom-2 -right-2 w-10 h-10 sm:w-12 sm:h-12 bg-gradient-neon-primary rounded-full flex items-center justify-center animate-pulse-glow">
               <span className="text-primary-foreground font-bold text-sm sm:text-base">MR</span>
-            </div>
+            </div> */}
           </div>
 
 

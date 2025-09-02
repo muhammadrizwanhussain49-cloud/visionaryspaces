@@ -17,8 +17,10 @@ import {
   Calendar,
   Clock,
   Facebook,
-  Loader2
+  Loader2,
+  Github
 } from "lucide-react";
+import { socialLinks } from "@/constants";
 
 const Contact = () => {
   const { toast } = useToast();
@@ -93,8 +95,8 @@ const Contact = () => {
     {
       icon: Phone,
       label: "Phone",
-      value: "+03094987070",
-      href: "tel:+03094987070",
+      value: "+923094987070",
+      href: "tel:+923094987070",
     },
     {
       icon: MapPin,
@@ -104,32 +106,10 @@ const Contact = () => {
     },
   ];
 
-  const socialLinks = [
-    {
-      icon: Linkedin,
-      label: "LinkedIn",
-      href: "#",
-      hover: "hover:bg-gradient-to-tr hover:from-blue-600 hover:to-cyan-400",
-    },
-    {
-      icon: Instagram,
-      label: "Instagram",
-      href: "#",
-      hover:
-        "hover:bg-gradient-to-tr hover:from-pink-500 hover:via-red-500 hover:to-yellow-500",
-    },
-    {
-      icon: Facebook,
-      label: "Facebook",
-      href: "#",
-      hover:
-        "hover:bg-gradient-to-tr hover:from-blue-500 hover:via-blue-600 hover:to-indigo-600",
-    },
-  ];
 
   return (
     <section id="contact" className="py-16 bg-gradient-surface">
-      <div className="container mx-auto ">
+      <div className="container mx-auto max-w-6xl">
         {/* Heading */}
         <div className="text-center mb-12 sm:mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">

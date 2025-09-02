@@ -87,7 +87,7 @@ const Portfolio = () => {
 
   return (
     <section id="portfolio" className="py-20  bg-gradient-dark">
-      <div className="container mx-auto max-w-7xl">
+      <div className="container mx-auto max-w-6xl">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
             Featured <span className="text-neon-primary">Portfolio</span>
@@ -122,17 +122,22 @@ const Portfolio = () => {
                   </div>
                   <CardContent className="p-8 flex flex-col justify-center">
                     <div className="flex items-center gap-4 mb-4">
-                      <Badge variant="outline" className="border-primary text-primary">
+                      <Badge
+                        variant="secondary"
+                        className="absolute top-4 left-4 bg-gradient-neon-secondary"
+                      >
                         {project.category}
                       </Badge>
-                      <div className="flex items-center text-muted-foreground text-sm">
-                        <Calendar className="h-4 w-4 mr-1" />
-                        {project.year}
-                      </div>
-                      <div className="flex items-center text-muted-foreground text-sm">
-                        <MapPin className="h-4 w-4 mr-1" />
-                        {project.location}
-                      </div>
+                      <div className ="flex justify-between items-center w-full">
+                        <div className="flex items-center text-muted-foreground text-sm">
+                          <Calendar className="h-4 w-4 mr-1" />
+                          {project.year}
+                        </div>
+                        <div className="flex items-center text-muted-foreground text-sm">
+                          <MapPin className="h-4 w-4 mr-1" />
+                          {project.location}
+                        </div>
+                     </div>
                     </div>
                     <h4 className="text-2xl font-bold mb-4 text-neon-primary">{project.title}</h4>
                     <p className="text-foreground/80 mb-6 leading-relaxed">{project.description}</p>

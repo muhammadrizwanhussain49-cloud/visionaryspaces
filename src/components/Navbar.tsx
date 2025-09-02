@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X, ArrowUp, Home, User, Briefcase, Settings, Award, Mail, Github, Linkedin, Instagram, Twitter } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
+import logo from "@/assets/logo.png";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -17,10 +19,10 @@ const Navbar = () => {
   ];
 
   const socialLinks = [
-    { name: "GitHub", icon: Github, url: "#" },
-    { name: "LinkedIn", icon: Linkedin, url: "#" },
-    { name: "Instagram", icon: Instagram, url: "#" },
-    { name: "Twitter", icon: Twitter, url: "#" }
+    { name: "GitHub", icon: Github, url: "https://github.com/muhammadrizwanhussain49-cloud" },
+    { name: "LinkedIn", icon: Linkedin, url: "https://www.linkedin.com/in/visionaryspacesbyrizwan" },
+    { name: "Instagram", icon: Instagram, url: "https://www.instagram.com/visionbyrizwan" },
+    { name: "X", icon: X, url: "https://x.com/VisionByRizwan" }
   ];
 
   useEffect(() => {
@@ -79,10 +81,12 @@ const Navbar = () => {
               onClick={() => scrollToSection('hero')}
             >
               <div className="relative">
-                <div className="w-12 h-12 bg-gradient-neon-primary rounded-lg flex items-center justify-center group-hover:shadow-glow-cyan transition-all duration-300">
-                  <span className="text-primary-foreground font-bold text-xl">MR</span>
+                <div className="w-12 h-12 rounded-lg flex items-center justify-center group-hover:shadow-glow-cyan transition-all duration-300">
+                  <span className=" ">
+                    <img src ={logo}/>
+                    </span>
                 </div>
-                <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-gradient-neon-secondary rounded-full animate-pulse"></div>
+                <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-gradient-neon-primary rounded-full animate-pulse"></div>
               </div>
               <div className="ml-4">
                 <div className="text-lg font-bold text-neon-primary">Muhammad Rizwan</div>
@@ -123,7 +127,7 @@ const Navbar = () => {
       </nav>
 
       {/* Left Vertical Navigation - Desktop & Tablet */}
-      <div className="fixed left-1 top-1/2 transform -translate-y-1/2 z-40 hidden md:block lg:hidden">
+      {/* <div className="fixed left-1 top-1/2 lg:mt-7 transform -translate-y-1/2 z-40 hidden md:block">
         <div className="flex flex-col space-y-4 bg-background/90 backdrop-blur-md rounded-2xl p-4 border border-border shadow-lg">
           {navigationItems.map((item) => {
             const IconComponent = item.icon;
@@ -145,11 +149,11 @@ const Navbar = () => {
             );
           })}
         </div>
-      </div>
+      </div> */}
 
       {/* Right Social Icons - Desktop & Tablet */}
-      <div className="fixed right-1 top-1/2 transform -translate-y-1/2 z-40 hidden md:block">
-        <div className="flex flex-col space-y-3 bg-background/90 backdrop-blur-md rounded-2xl p-4 border border-border shadow-lg">
+      <div className="fixed right-3 top-1/2 transform -translate-y-1/2 z-40 hidden md:block">
+        <div className="flex flex-col space-y-5 bg-background/90 backdrop-blur-md rounded-2xl p-3 border border-primary shadow-lg">
           {socialLinks.map((social) => {
             const IconComponent = social.icon;
             return (
@@ -158,7 +162,7 @@ const Navbar = () => {
                 href={social.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group w-10 h-10 rounded-lg flex items-center justify-center bg-muted hover:bg-secondary/20 text-muted-foreground hover:text-secondary transition-all duration-300 hover:shadow-glow-purple"
+                className="group w-8 h-8 rounded-lg flex items-center justify-center bg-muted hover:bg-secondary/20 text-muted-foreground hover:text-secondary transition-all duration-300 hover:shadow-glow-purple"
                 title={social.name}
               >
                 <IconComponent className="w-4 h-4" />
@@ -169,7 +173,7 @@ const Navbar = () => {
       </div>
 
       {/* Mobile Bottom Navigation */}
-      <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden">
+      <div className="fixed bottom-0 left-0 right-0 z-50 lg:hidden">
         <div className="bg-background/95 backdrop-blur-md border-t border-border">
           <div
             className={`flex overflow-x-auto no-scrollbar px-2 transition-all duration-300 justify-start sm:justify-center`}
@@ -213,12 +217,25 @@ const Navbar = () => {
         <Button
           variant="neonSecondary"
           size="icon"
-          className="fixed bottom-8 right-8 z-40 shadow-glow-purple bg-black"
+          className="fixed lg:bottom-8 bottom-24 md:right-8 right-4 z-40 shadow-glow-purple bg-black"
           onClick={scrollToTop}
         >
           <ArrowUp className="h-5 w-5" />
         </Button>
       )}
+      <a
+        href="https://wa.me/923094987010"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Button
+          variant="whatsapp"
+          size="icon"
+          className="fixed lg:bottom-8 bottom-24 md:left-8 left-4 z-40"
+        >
+          <FaWhatsapp className="h-9 w-9" />
+        </Button>
+      </a>
     </>
   );
 };

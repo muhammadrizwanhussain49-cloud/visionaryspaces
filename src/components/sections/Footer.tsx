@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
-import { Mail, Phone, MapPin, Linkedin, Instagram, Facebook, Heart, Code, ArrowUp } from "lucide-react";
-
+import { socialLinks } from "@/constants";
+import { Mail, Phone, MapPin, Linkedin, Instagram, Facebook, Heart, Code, ArrowUp, Github, X } from "lucide-react";
+import logo from "@/assets/logo.png";
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
@@ -29,15 +30,15 @@ const Footer = () => {
 
   return (
     <footer className="bg-gradient-dark border-t border-border">
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto max-w-7xl">
         {/* Main Footer Content */}
         <div className="py-16">
           <div className="grid lg:grid-cols-4 md:grid-cols-2 gap-12">
             {/* Brand Column */}
             <div className="lg:col-span-1">
               <div className="flex items-center mb-6">
-                <div className="w-12 h-12 bg-gradient-neon-primary rounded-lg flex items-center justify-center mr-4">
-                  <span className="text-primary-foreground font-bold text-xl">MR</span>
+                <div className="w-12 h-12  rounded-lg flex items-center justify-center mr-4">
+                  <img src={logo} alt="Logo" />
                 </div>
                 <div>
                   <div className="text-lg font-bold text-neon-primary">Muhammad Rizwan</div>
@@ -48,40 +49,23 @@ const Footer = () => {
                 Creating innovative architectural solutions that blend traditional design principles 
                 with cutting-edge AI technology.
               </p>
-              <div className="flex space-x-4">
-                <a
-                  href="#"
-                  className="w-10 h-10 rounded-lg flex items-center justify-center 
-               bg-muted/50 text-foreground/70 
-               transition-all duration-300 
-               hover:bg-gradient-to-tr hover:from-blue-500 hover:via-sky-500 hover:to-cyan-400 
-               hover:text-white hover:scale-110"
-                >
-                  <Linkedin className="h-5 w-5" />
-                </a>
-
-                <a
-                  href="#"
-                  className="w-10 h-10 rounded-lg flex items-center justify-center 
-               bg-muted/50 text-foreground/70 
-               transition-all duration-300 
-               hover:bg-gradient-to-tr hover:from-pink-500 hover:via-red-500 hover:to-yellow-500 
-               hover:text-white hover:scale-110"
-                >
-                  <Instagram className="h-5 w-5" />
-                </a>
-
-                <a
-                  href="#"
-                  className="w-10 h-10 rounded-lg flex items-center justify-center 
-               bg-muted/50 text-foreground/70 
-               transition-all duration-300 
-               hover:bg-gradient-to-tr hover:from-blue-600 hover:via-blue-500 hover:to-indigo-500 
-               hover:text-white hover:scale-110"
-                >
-                  <Facebook className="h-5 w-5" />
-                </a>
-              </div>
+              <div className="flex gap-4 flex-wrap">
+                  {socialLinks.map((social, index) => {
+                    const Icon = social.icon;
+                    return (
+                      <a
+                        key={social.label}
+                        href={social.href}
+                        className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center 
+                          bg-muted/50 text-foreground/70 
+                          transition-all duration-300 group hover:text-white hover:scale-110 ${social.hover}`}
+                        style={{ animationDelay: `${index * 0.1}s` }}
+                      >
+                        <Icon className="h-5 w-5" />
+                      </a>
+                    );
+                  })}
+                </div>
             </div>
 
             {/* Quick Links */}
