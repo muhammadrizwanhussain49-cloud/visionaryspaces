@@ -1,13 +1,20 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, ArrowUp, Home, User, Briefcase, Settings, Award, Mail, Github, Linkedin, Instagram, Twitter } from "lucide-react";
+import { Menu, X, ArrowUp, Home, User, Briefcase, Settings, Award, Mail } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
+import { socialLinksForNavbar, SOCIAL_LINKS } from "@/constants";
+import { useNavigate, useLocation } from "react-router-dom";
 import logo from "@/assets/logo.png";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  // Check if we're on the home page
+  const isHomePage = location.pathname === '/';
 
   const navigationItems = [
     { name: "Home", href: "hero", icon: Home },
@@ -18,50 +25,65 @@ const Navbar = () => {
     { name: "Contact", href: "contact", icon: Mail }
   ];
 
-  const socialLinks = [
-    { name: "GitHub", icon: Github, url: "https://github.com/muhammadrizwanhussain49-cloud" },
-    { name: "LinkedIn", icon: Linkedin, url: "https://www.linkedin.com/in/visionaryspacesbyrizwan" },
-    { name: "Instagram", icon: Instagram, url: "https://www.instagram.com/visionbyrizwan" },
-    { name: "X", icon: X, url: "https://x.com/VisionByRizwan" }
-  ];
-
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
 
-      // Update active section based on scroll position
-      const sections = navigationItems.map(item => item.href);
-      const currentSection = sections.find(section => {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          return rect.top <= 100 && rect.bottom >= 100;
-        }
-        return false;
-      });
+      // Only update active section if we're on the home page
+      if (isHomePage) {
+        const sections = navigationItems.map(item => item.href);
+        const currentSection = sections.find(section => {
+          const element = document.getElementById(section);
+          if (element) {
+            const rect = element.getBoundingClientRect();
+            return rect.top <= 100 && rect.bottom >= 100;
+          }
+          return false;
+        });
 
-      if (currentSection) {
-        setActiveSection(currentSection);
+        if (currentSection) {
+          setActiveSection(currentSection);
+        }
       }
     };
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [isHomePage]);
 
   const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
+    // If we're not on home page, navigate to home first then scroll
+    if (!isHomePage) {
+      navigate('/');
+      // Wait for navigation to complete then scroll
+      setTimeout(() => {
+        const element = document.getElementById(sectionId);
+        if (element) {
+          element.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+        }
+      }, 100);
+    } else {
+      // If we're on home page, just scroll
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }
     }
     setIsMobileMenuOpen(false);
   };
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (!isHomePage) {
+      navigate('/');
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   return (
@@ -78,7 +100,7 @@ const Navbar = () => {
             {/* Logo */}
             <div
               className="flex items-center cursor-pointer group"
-              onClick={() => scrollToSection('hero')}
+              onClick={() => scrollToTop()}
             >
               <div className="relative">
                 <div className="w-12 h-12 rounded-lg flex items-center justify-center group-hover:shadow-glow-cyan transition-all duration-300">
@@ -100,13 +122,13 @@ const Navbar = () => {
                 <button
                   key={item.name}
                   onClick={() => scrollToSection(item.href)}
-                  className={`relative font-medium transition-colors duration-300 underline-neon ${activeSection === item.href
+                  className={`relative font-medium transition-colors duration-300 underline-neon ${activeSection === item.href && isHomePage
                       ? 'text-neon-primary'
                       : 'text-foreground hover:text-neon-primary'
                     }`}
                 >
                   {item.name}
-                  {activeSection === item.href && (
+                  {activeSection === item.href && isHomePage && (
                     <div className="absolute -bottom-2 left-0 w-full h-0.5 bg-gradient-neon-primary"></div>
                   )}
                 </button>
@@ -153,8 +175,8 @@ const Navbar = () => {
 
       {/* Right Social Icons - Desktop & Tablet */}
       <div className="fixed right-3 top-1/2 transform -translate-y-1/2 z-40 hidden md:block">
-        <div className="flex flex-col space-y-5 bg-background/90 backdrop-blur-md rounded-2xl p-3 border border-primary shadow-lg">
-          {socialLinks.map((social) => {
+        <div className="flex flex-col space-y-4 bg-background/90 backdrop-blur-md rounded-2xl p-4 border border-primary/30 shadow-glow-cyan">
+          {socialLinksForNavbar.map((social) => {
             const IconComponent = social.icon;
             return (
               <a
@@ -162,10 +184,17 @@ const Navbar = () => {
                 href={social.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group w-8 h-8 rounded-lg flex items-center justify-center bg-muted hover:bg-secondary/20 text-muted-foreground hover:text-secondary transition-all duration-300 hover:shadow-glow-purple"
+                className={`group relative w-10 h-10 rounded-xl flex items-center justify-center 
+                  bg-card/50 border border-border/50 text-muted-foreground 
+                  transition-all duration-300 transform hover:scale-110 hover:-translate-y-1
+                  ${social.hoverColor} ${social.glowEffect}
+                  before:absolute before:inset-0 before:rounded-xl before:bg-gradient-to-r 
+                  before:from-primary/0 before:to-secondary/0 before:opacity-0 
+                  hover:before:opacity-20 before:transition-opacity before:duration-300`}
                 title={social.name}
               >
-                <IconComponent className="w-4 h-4" />
+                <IconComponent className="w-5 h-5 relative z-10 transition-transform duration-300 group-hover:scale-110" />
+                <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-primary/10 to-secondary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               </a>
             );
           })}
@@ -185,14 +214,14 @@ const Navbar = () => {
                   key={item.name}
                   onClick={() => scrollToSection(item.href)}
                   className={`flex flex-col items-center flex-shrink-0 mx-2 py-2 px-3 transition-all duration-300 
-              ${activeSection === item.href
+              ${activeSection === item.href && isHomePage
                       ? "text-primary"
                       : "text-muted-foreground"
                     }`}
                 >
                   <div
                     className={`p-1.5 rounded-lg transition-all duration-300 
-                ${activeSection === item.href
+                ${activeSection === item.href && isHomePage
                         ? "bg-primary/20 shadow-glow-cyan"
                         : "hover:bg-muted"
                       }`}
@@ -202,7 +231,7 @@ const Navbar = () => {
                   <span className="text-[10px] sm:text-xs mt-1 font-medium">
                     {item.name}
                   </span>
-                  {activeSection === item.href && (
+                  {activeSection === item.href && isHomePage && (
                     <div className="w-4 h-0.5 bg-primary rounded-full mt-1"></div>
                   )}
                 </button>
@@ -224,7 +253,7 @@ const Navbar = () => {
         </Button>
       )}
       <a
-        href="https://wa.me/923094987010"
+        href={SOCIAL_LINKS.whatsapp}
         target="_blank"
         rel="noopener noreferrer"
       >

@@ -1,5 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { useNavigate } from "react-router-dom";
 import { 
   Building2, 
   Palette, 
@@ -13,8 +14,10 @@ import {
 } from "lucide-react";
 
 const Services = () => {
+  const navigate = useNavigate();
   const services = [
     {
+      id: "architecture-building-design",
       icon: Building2,
       title: "Architecture & Building Design",
       description: "Complete architectural solutions from concept to completion, including residential, commercial, and institutional projects.",
@@ -22,6 +25,7 @@ const Services = () => {
       color: "primary"
     },
     {
+      id: "interior-design",
       icon: Palette,
       title: "Interior Design",
       description: "Transform spaces with innovative interior solutions that blend functionality with aesthetic appeal.",
@@ -29,6 +33,7 @@ const Services = () => {
       color: "secondary"
     },
     {
+      id: "landscaping",
       icon: Trees,
       title: "Landscaping",
       description: "Create outdoor environments that complement architectural designs and enhance natural beauty.",
@@ -36,6 +41,7 @@ const Services = () => {
       color: "accent"
     },
     {
+      id: "furniture-showroom-design",
       icon: Store,
       title: "Furniture Showroom Design",
       description: "Specialized retail space design optimized for product display and customer experience.",
@@ -43,6 +49,7 @@ const Services = () => {
       color: "primary"
     },
     {
+      id: "ai-assisted-design",
       icon: Brain,
       title: "AI-Assisted Design Solutions",
       description: "Leverage cutting-edge AI tools to enhance design processes and create innovative solutions.",
@@ -156,6 +163,7 @@ const Services = () => {
                     variant="portfolio" 
                     size="sm" 
                     className="w-full group-hover:scale-105 transition-transform duration-300"
+                    onClick={() => navigate(`/service/${service.id}`)}
                   >
                     Learn More
                     <ArrowRight className="h-4 w-4 ml-2 group-hover:translate-x-1 transition-transform duration-300" />

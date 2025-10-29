@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { socialLinks } from "@/constants";
-import { Mail, Phone, MapPin, Linkedin, Instagram, Facebook, Heart, Code, ArrowUp, Github, X } from "lucide-react";
+import { socialLinks, CONTACT_INFO } from "@/constants";
+import { Mail, Phone, MapPin, Heart, Code, ArrowUp } from "lucide-react";
 import logo from "@/assets/logo.png";
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -41,8 +41,8 @@ const Footer = () => {
                   <img src={logo} alt="Logo" />
                 </div>
                 <div>
-                  <div className="text-lg font-bold text-neon-primary">Muhammad Rizwan</div>
-                  <div className="text-sm text-muted-foreground">Architect & Designer</div>
+                  <div className="text-lg font-bold text-neon-primary">{CONTACT_INFO.name}</div>
+                  <div className="text-sm text-muted-foreground">{CONTACT_INFO.title}</div>
                 </div>
               </div>
               <p className="text-foreground/80 mb-6 leading-relaxed">
@@ -56,6 +56,7 @@ const Footer = () => {
                       <a
                         key={social.label}
                         href={social.href}
+                        target="_blank"
                         className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center 
                           bg-muted/50 text-foreground/70 
                           transition-all duration-300 group hover:text-white hover:scale-110 ${social.hover}`}
@@ -103,22 +104,22 @@ const Footer = () => {
               <h4 className="text-lg font-semibold text-neon-secondary mb-6">Get in Touch</h4>
               <div className="space-y-4">
                 <a 
-                  href="mailto:muhammadrizwanhussain49@gmail.com"
+                  href={`mailto:${CONTACT_INFO.email}`}
                   className="flex items-center text-foreground/70 hover:text-primary transition-colors group"
                 >
-                  <Mail className="h-4 w-4  text-primary group-hover:animate-bounce" />
-                  <span className="text-sm">muhammadrizwanhussain49@gmail.com</span>
+                  <Mail className="h-4 w-4 mr-3 text-primary group-hover:animate-bounce" />
+                  <span className="text-sm">{CONTACT_INFO.email}</span>
                 </a>
                 <a 
-                  href="tel:+03094987070"
+                  href={`tel:${CONTACT_INFO.phone}`}
                   className="flex items-center text-foreground/70 hover:text-secondary transition-colors group"
                 >
                   <Phone className="h-5 w-5 mr-3 text-secondary group-hover:animate-pulse" />
-                  <span className="text-sm">03094987070</span>
+                  <span className="text-sm">{CONTACT_INFO.phone}</span>
                 </a>
                 <div className="flex items-center text-foreground/70">
                   <MapPin className="h-5 w-5 mr-3 text-accent" />
-                  <span className="text-sm">Lahore, Pakistan</span>
+                  <span className="text-sm">{CONTACT_INFO.location}</span>
                 </div>
               </div>
               <div className="mt-6">
@@ -137,7 +138,7 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="py-8 border-t border-border">
               <div className="text-center space-x-6 text-sm text-muted-foreground">
-                <span>© {currentYear} Muhammad Rizwan. All rights reserved.</span>
+                <span>© {currentYear} {CONTACT_INFO.name}. All rights reserved.</span>
               </div>
         </div>
       </div>

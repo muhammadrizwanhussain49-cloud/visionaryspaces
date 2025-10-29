@@ -7,20 +7,13 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import emailjs from "emailjs-com";
 import {
-  Mail,
-  Phone,
-  MapPin,
   Send,
-  Linkedin,
-  Instagram,
   MessageCircle,
   Calendar,
   Clock,
-  Facebook,
   Loader2,
-  Github
 } from "lucide-react";
-import { socialLinks } from "@/constants";
+import { socialLinks, contactInfo, CONTACT_INFO } from "@/constants";
 
 const Contact = () => {
   const { toast } = useToast();
@@ -83,28 +76,6 @@ const Contact = () => {
         });
       }).finally(() => setLoading(false));
   };
-
-
-  const contactInfo = [
-    {
-      icon: Mail,
-      label: "Email",
-      value: "muhammadrizwanhussain49@gmail.com",
-      href: "mailto:muhammadrizwanhussain49@gmail.com",
-    },
-    {
-      icon: Phone,
-      label: "Phone",
-      value: "+923094987070",
-      href: "tel:+923094987070",
-    },
-    {
-      icon: MapPin,
-      label: "Location",
-      value: "Lahore, Pakistan",
-      href: "#",
-    },
-  ];
 
 
   return (
@@ -175,6 +146,7 @@ const Contact = () => {
                       <a
                         key={social.label}
                         href={social.href}
+                        target="_blank"
                         className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center 
                           bg-muted/50 text-foreground/70 
                           transition-all duration-300 group hover:text-white hover:scale-110 ${social.hover}`}
@@ -317,12 +289,15 @@ const Contact = () => {
                       className="flex-1"
                       onClick={() =>
                         window.open(
-                          "mailto:muhammadrizwanhussain49@gmail.com",
+                          `mailto:${CONTACT_INFO.email}`,
                           "_blank"
                         )
                       }
                     >
-                      <Mail className="h-4 w-4 mr-2" />
+                      {(() => {
+                        const EmailIcon = contactInfo[0].icon;
+                        return <EmailIcon className="h-4 w-4 mr-2" />;
+                      })()}
                       Email Directly
                     </Button>
                     <Button
@@ -330,20 +305,23 @@ const Contact = () => {
                       size="sm"
                       className="flex-1"
                       onClick={() =>
-                        window.open("tel:+03094987070", "_blank")
+                        window.open(`tel:${CONTACT_INFO.phone}`, "_blank")
                       }
                     >
-                      <Phone className="h-4 w-4 mr-2" />
+                      {(() => {
+                        const PhoneIcon = contactInfo[1].icon;
+                        return <PhoneIcon className="h-4 w-4 mr-2" />;
+                      })()}
                       Call Now
                     </Button>
-                    <Button
+                    {/* <Button
                       variant="outline"
                       size="sm"
                       className="flex-1 border-accent text-accent hover:bg-accent hover:text-accent-foreground"
                     >
                       <Calendar className="h-4 w-4 mr-2" />
                       Schedule Call
-                    </Button>
+                    </Button> */}
                   </div>
                 </div>
               </CardContent>

@@ -2,88 +2,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, Calendar, MapPin } from "lucide-react";
-import projectHouse from "@/assets/project-house.jpg";
-import projectMarquee from "@/assets/project-marquee.jpg";
-import projectShowroom from "@/assets/project-showroom.jpg";
-import projectApartment from "@/assets/project-apartment.jpg";
-import projectClub from "@/assets/project-club.jpg";
-import projectLandscape from "@/assets/project-landscape.jpg";
-import projectInterior from "@/assets/project-interior.jpg";
+import { useNavigate } from "react-router-dom";
+import { projects } from "@/constants";
 
 const Portfolio = () => {
-  const projects = [
-    {
-      id: 1,
-      title: "Luxury Marquee Design",
-      category: "Event Design",
-      image: projectMarquee,
-      description: "Large-scale marquee design for premium wedding events featuring elegant draping, lighting systems, and spatial optimization.",
-      tools: ["AutoCAD", "3D Modeling", "Lighting Design"],
-      year: "2024",
-      location: "Lahore, Pakistan",
-      featured: true
-    },
-    {
-      id: 2,
-      title: "Contemporary House Design",
-      category: "Residential Architecture",
-      image: projectHouse,
-      description: "Modern residential design with sustainable features, open-plan layouts, and integrated landscape elements.",
-      tools: ["AutoCAD", "Photoshop", "3D Rendering"],
-      year: "2024",
-      location: "Islamabad, Pakistan"
-    },
-    {
-      id: 3,
-      title: "Furniture Showroom",
-      category: "Commercial Interior",
-      image: projectShowroom,
-      description: "Contemporary furniture showroom design focusing on product display optimization and customer flow management.",
-      tools: ["AutoCAD", "Interior Design", "Lighting"],
-      year: "2023",
-      location: "Karachi, Pakistan"
-    },
-    {
-      id: 4,
-      title: "Apartment Complex",
-      category: "Residential Development",
-      image: projectApartment,
-      description: "Multi-story apartment building with modern amenities, sustainable design principles, and community spaces.",
-      tools: ["AutoCAD", "Structural Design", "Planning"],
-      year: "2023",
-      location: "Lahore, Pakistan"
-    },
-    {
-      id: 5,
-      title: "Premium Club Design",
-      category: "Hospitality",
-      image: projectClub,
-      description: "Luxury club interior with sophisticated atmosphere, VIP areas, and state-of-the-art facilities.",
-      tools: ["Interior Design", "Lighting", "Acoustics"],
-      year: "2024",
-      location: "Islamabad, Pakistan"
-    },
-    {
-      id: 6,
-      title: "Landscape Architecture",
-      category: "Landscape Design",
-      image: projectLandscape,
-      description: "Comprehensive landscape design with water features, walkways, and sustainable plant selection.",
-      tools: ["Landscape Design", "Irrigation Planning"],
-      year: "2023",
-      location: "Lahore, Pakistan"
-    },
-    {
-      id: 7,
-      title: "Modern Interior Design",
-      category: "Interior Design",
-      image: projectInterior,
-      description: "Contemporary interior spaces with minimalist aesthetic, smart storage solutions, and natural lighting.",
-      tools: ["Interior Design", "Color Theory", "Space Planning"],
-      year: "2024",
-      location: "Karachi, Pakistan"
-    }
-  ];
+  const navigate = useNavigate();
 
   return (
     <section id="portfolio" className="py-20  bg-gradient-dark">
@@ -148,7 +71,11 @@ const Portfolio = () => {
                         </Badge>
                       ))}
                     </div>
-                    <Button variant="neonPrimary" className="w-fit">
+                    <Button 
+                      variant="neonPrimary" 
+                      className="w-fit"
+                      onClick={() => navigate(`/project/${project.id}`)}
+                    >
                       <ExternalLink className="h-4 w-4 mr-2" />
                       View Details
                     </Button>
@@ -176,7 +103,11 @@ const Portfolio = () => {
                     className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-start p-4">
-                    <Button variant="neonSecondary" size="sm">
+                    <Button 
+                      variant="neonSecondary" 
+                      size="sm"
+                      onClick={() => navigate(`/project/${project.id}`)}
+                    >
                       <ExternalLink className="h-4 w-4 mr-2" />
                       View
                     </Button>
